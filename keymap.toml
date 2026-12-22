@@ -1,0 +1,16 @@
+[mgr]
+
+[[mgr.prepend_keymap]]
+on   = [ "T" ]
+run  = '''shell --orphan --confirm --
+if [ -d "%h" ]; then
+   kitty --directory="%h"
+else
+   kitty --directory="$(dirname "%h")"
+fi'''
+desc = "在新终端打开当前/悬停目录"
+
+[[mgr.prepend_keymap]]
+on = [ ",","w" ]
+run = "shell --confirm -- /home/tom/.config/yazi/scripts/cp2wechat.sh %s"
+desc = "按时间戳(含纳秒)重命名拷贝至/home/tom/Downloads/wechat_shared"
